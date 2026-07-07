@@ -16,7 +16,7 @@ class AppColors {
 
   // ── Dark Theme Tokens ─────────────────
   static const Color backgroundDark = Color(0xFFFFFFFF);
-  static const Color bg1Dark =Color(0xffF6F6F6);
+  static const Color bg1Dark = Color(0xffF6F6F6);
   static const Color bg2Dark = Color(0xFFFDF1F2);
   static const Color borderDark = Color(0xFFE2E8F0);
   static const Color titleDark = Color(0xFF0F172A);
@@ -27,7 +27,7 @@ class AppColors {
   static const Color green = Color(0xFF3B9D53);
   static const Color red = Color(0xFFF62527);
   static const Color secondary = Color(0xFF407EC7);
-
+  static const Color warning = Color(0xFFF59E0B);
   static const Color success = green;
   static const Color error = red;
 

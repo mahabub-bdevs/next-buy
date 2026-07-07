@@ -5,4 +5,5 @@ class AppRoutes {
   static const String singIn='/singIN';
   static const String main = '/main';
   static const String home = '/home';
+  static const String productDetailsScreen = '/productDetailsScreen';
 }

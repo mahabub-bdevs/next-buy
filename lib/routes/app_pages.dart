@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:next_buy/features/auth/singin/binding/sing_in_binding.dart';
 import 'package:next_buy/features/auth/singin/view/sing_in_screen.dart';
+import 'package:next_buy/features/home/view/product_details_screen.dart';
 import 'app_routes.dart';
 import '../features/splash/view/splash_screen.dart';
 import '../features/splash/binding/splash_binding.dart';
@@ -29,7 +30,8 @@ class AppPages {
       name: AppRoutes.login,
       page: () => const LoginScreen(),
       binding: LoginBinding(),
-    ),  GetPage(
+    ),
+    GetPage(
       name: AppRoutes.singIn,
       page: () => const SingInScreen(),
       binding: SingInBinding(),
@@ -42,6 +44,11 @@ class AppPages {
     GetPage(
       name: AppRoutes.home,
       page: () => const HomeScreen(),
+      binding: HomeBinding(),
+    ),
+    GetPage(
+      name: AppRoutes.productDetailsScreen,
+      page: () => const ProductDetailsScreen(),
       binding: HomeBinding(),
     ),
   ];

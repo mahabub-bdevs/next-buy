@@ -23,37 +23,50 @@ class MainBottomNavBar extends StatelessWidget {
         color: colors.primary,
         buttonBackgroundColor: colors.primary,
         height: 70.h,
+        animationCurve: Curves.decelerate,
+        animationDuration: Duration(milliseconds: 300),
         items: [
           CurvedNavigationBarItem(
-            child: const Icon(Icons.home_outlined, color: Colors.white),
+            child: Icon(
+              Icons.home_outlined,
+              color: Colors.white,
+              size: AppDimensions.icon24.sp,
+            ),
             label: AppStrings.tabHome.tr,
             labelStyle: const TextStyle(color: Colors.white),
           ),
           CurvedNavigationBarItem(
-            child: const Icon(Icons.explore_outlined, color: Colors.white),
-            label: AppStrings.tabExplore.tr,
-            labelStyle: const TextStyle(color: Colors.white),
-          ),
-          CurvedNavigationBarItem(
-            child: const Icon(
-              Icons.notifications_outlined,
+            child: Icon(
+              Icons.card_giftcard_sharp,
               color: Colors.white,
+              size: AppDimensions.icon24.sp,
             ),
-            label: AppStrings.tabAlerts.tr,
+            label: "Cart",
             labelStyle: const TextStyle(color: Colors.white),
           ),
           CurvedNavigationBarItem(
-            child: const Icon(
+            child: Icon(
+              Icons.favorite_border,
+              color: Colors.white,
+              size: AppDimensions.icon24.sp,
+            ),
+            label: "Favorite",
+            labelStyle: const TextStyle(color: Colors.white),
+          ),
+          CurvedNavigationBarItem(
+            child: Icon(
               Icons.bookmark_outline_rounded,
               color: Colors.white,
+              size: AppDimensions.icon24.sp,
             ),
             label: AppStrings.tabSaved.tr,
             labelStyle: const TextStyle(color: Colors.white),
           ),
           CurvedNavigationBarItem(
-            child: const Icon(
+            child: Icon(
               Icons.person_outline_rounded,
               color: Colors.white,
+              size: AppDimensions.icon24.sp,
             ),
             label: AppStrings.tabProfile.tr,
             labelStyle: const TextStyle(color: Colors.white),
