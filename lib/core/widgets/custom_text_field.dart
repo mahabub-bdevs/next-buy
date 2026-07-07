@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
-import '../utils/app_size_class.dart';
-import '../theme/app_colors.dart';
-import '../theme/app_styles.dart';
+import 'package:next_buy/core/core.dart';
 
 class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
@@ -11,8 +9,10 @@ class CustomTextField extends StatelessWidget {
   final VoidCallback? onTogglePassword;
   final TextInputType keyboardType;
   final String? Function(String?)? validator;
-
-
+  final Widget? prefixIcon;
+  final String? levelText;
+  final int maxLines;
+  final int minLines;
   const CustomTextField({
     super.key,
     required this.controller,
@@ -22,6 +22,10 @@ class CustomTextField extends StatelessWidget {
     this.onTogglePassword,
     this.keyboardType = TextInputType.text,
     this.validator,
+    this.prefixIcon,
+    this.levelText,
+    this.maxLines = 1,
+    this.minLines = 1,
   });
 
   @override
@@ -29,8 +33,10 @@ class CustomTextField extends StatelessWidget {
     final colors = context.appColors;
 
     return TextFormField(
+      maxLines: maxLines,
+      minLines: minLines,
       controller: controller,
-      obscureText:  obscureText,
+      obscureText: obscureText,
       keyboardType: keyboardType,
       validator: validator,
       style: AppTextStyles.body3.copyWith(
@@ -38,17 +44,20 @@ class CustomTextField extends StatelessWidget {
         fontSize: getSp(16),
       ),
       decoration: InputDecoration(
+        alignLabelWithHint: true,
+        labelStyle: AppTextStyles.body2,
+        labelText: levelText,
+        prefixIcon: prefixIcon,
         hintText: hintText,
         hintStyle: AppTextStyles.body3.copyWith(
           color: const Color(0xFF94A3B8),
-          fontSize: getSp(16),
+          fontSize: getSp(13),
         ),
         filled: true,
         fillColor: colors.surface,
-        constraints: BoxConstraints(
-          maxHeight: getHeight(50),
-          minHeight: getHeight(50),
-        ),
+        constraints: maxLines == 1
+            ? BoxConstraints(maxHeight: getHeight(50), minHeight: getHeight(50))
+            : null,
         contentPadding: EdgeInsets.symmetric(
           horizontal: getWidth(ShipXSpacing.md),
           vertical: getHeight(12),
@@ -78,7 +87,9 @@ class CustomTextField extends StatelessWidget {
                 padding: EdgeInsets.only(right: getWidth(ShipXSpacing.sm)),
                 child: IconButton(
                   icon: Icon(
-                    obscureText ? Icons.visibility_off_outlined : Icons.visibility_outlined,
+                    obscureText
+                        ? Icons.visibility_off_outlined
+                        : Icons.visibility_outlined,
                     color: colors.textSecondary.withValues(alpha: 0.6),
                     size: getSp(20),
                   ),

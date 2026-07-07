@@ -78,7 +78,21 @@ class SingInScreen extends StatelessWidget {
                 child: Form(
                   key: controller.globalKey,
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      CustomText(
+                        text: "Create account",
+                        style: AppTextStyles.heading3.copyWith(
+                          color: AppColors.white,
+                        ),
+                      ),
+                      CustomText(
+                        text: "Quickly create account",
+                        style: AppTextStyles.title1.copyWith(
+                          color: AppColors.primary,
+                        ),
+                      ),
+                      AppDimensions.space12.h.verticalSpace,
                       Obx(
                         () => ImagePickerItem(
                           onTap: () {
@@ -96,30 +110,41 @@ class SingInScreen extends StatelessWidget {
                         ),
                       ),
                       AppDimensions.space12.h.verticalSpace,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: CustomTextField(
+                              prefixIcon: Icon(Icons.person),
+                              controller: controller.fastNameClt,
+                              hintText: "Fast Name",
+                              validator: (value) {
+                                if (value == null || value.trim().isEmpty) {
+                                  return "Fast Name required";
+                                }
+                                return null;
+                              },
+                            ),
+                          ),
+                          AppDimensions.space8.w.horizontalSpace,
+                          Expanded(
+                            child: CustomTextField(
+                              prefixIcon: Icon(Icons.person),
+                              controller: controller.lastNameClt,
+                              hintText: "Last Name",
+                              validator: (value) {
+                                if (value == null || value.trim().isEmpty) {
+                                  return "Last Name required";
+                                }
+                                return null;
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
 
-                      CustomTextField(
-                        controller: controller.fastNameClt,
-                        hintText: "Enter Your Fast Name",
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return "Fast Name required";
-                          }
-                          return null;
-                        },
-                      ),
                       AppDimensions.space8.h.verticalSpace,
                       CustomTextField(
-                        controller: controller.lastNameClt,
-                        hintText: "Enter Your Last Name",
-                        validator: (value) {
-                          if (value == null || value.trim().isEmpty) {
-                            return "Last Name required";
-                          }
-                          return null;
-                        },
-                      ),
-                      AppDimensions.space8.h.verticalSpace,
-                      CustomTextField(
+                        prefixIcon: Icon(Icons.email),
                         controller: controller.emailClt,
                         keyboardType: TextInputType.emailAddress,
                         hintText: "Enter Your Email",
@@ -137,6 +162,7 @@ class SingInScreen extends StatelessWidget {
                       AppDimensions.space8.h.verticalSpace,
                       Obx(
                         () => CustomTextField(
+                          prefixIcon: Icon(Icons.lock),
                           isPassword: true,
                           obscureText: controller.isObscure.value,
                           onTogglePassword: controller.onToggleObscure,
@@ -147,7 +173,7 @@ class SingInScreen extends StatelessWidget {
                               return "Password is required";
                             }
                             if (value.length > 8) {
-                              return "Password Must 8 cerecters";
+                              return "Password Must 8 cerectrs";
                             }
                             return null;
                           },
@@ -167,28 +193,31 @@ class SingInScreen extends StatelessWidget {
                         ),
                       ),
                       AppDimensions.space24.h.verticalSpace,
-                      Text.rich(
-                        TextSpan(
-                          children: [
-                            TextSpan(
-                              text: AppStrings.alreadyAnAccount.tr,
-                              style: AppTextStyles.body3.copyWith(
-                                color: AppColors.white.withValues(alpha: 0.7),
+                      Align(
+                        alignment: AlignmentGeometry.center,
+                        child: Text.rich(
+                          TextSpan(
+                            children: [
+                              TextSpan(
+                                text: AppStrings.alreadyAnAccount.tr,
+                                style: AppTextStyles.body3.copyWith(
+                                  color: AppColors.white.withValues(alpha: 0.7),
+                                ),
                               ),
-                            ),
 
-                            TextSpan(
-                              text: AppStrings.signup.tr,
-                              style: AppTextStyles.body2.copyWith(
-                                color: AppColors.white,
-                                fontWeight: FontWeight.bold,
+                              TextSpan(
+                                text: AppStrings.signup.tr,
+                                style: AppTextStyles.body2.copyWith(
+                                  color: AppColors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                                recognizer: TapGestureRecognizer()
+                                  ..onTap = () {
+                                    Get.toNamed(AppRoutes.login);
+                                  },
                               ),
-                              recognizer: TapGestureRecognizer()
-                                ..onTap = () {
-                                  Get.toNamed(AppRoutes.login);
-                                },
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ],

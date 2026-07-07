@@ -6,4 +6,9 @@ class AppRoutes {
   static const String main = '/main';
   static const String home = '/home';
   static const String productDetailsScreen = '/productDetailsScreen';
+
+
+
+  //Admin Panel
+static const String adminAddProductScreen="/adminAddProductScreen";
 }

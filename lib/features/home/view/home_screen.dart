@@ -112,7 +112,7 @@ class HomeScreen extends StatelessWidget {
                       );
                     }),
 
-                     ArrowTile(title: "Featured products (${controller.refreshProductList.toString()})"),
+                     ArrowTile(title: "Featured products "),
                     AppDimensions.space8.h.verticalSpace,
                   ],
                 ),

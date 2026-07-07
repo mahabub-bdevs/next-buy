@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:next_buy/features/admin_pannel/allproductadd/binding/admin_product_add_binding.dart';
+import 'package:next_buy/features/admin_pannel/allproductadd/view/admin_add_product_screen.dart';
 import 'package:next_buy/features/auth/singin/binding/sing_in_binding.dart';
 import 'package:next_buy/features/auth/singin/view/sing_in_screen.dart';
 import 'package:next_buy/features/home/view/product_details_screen.dart';
@@ -50,6 +52,13 @@ class AppPages {
       name: AppRoutes.productDetailsScreen,
       page: () => const ProductDetailsScreen(),
       binding: HomeBinding(),
+    ),
+
+    // Admin panel
+    GetPage(
+      name: AppRoutes.adminAddProductScreen,
+      page: () => const AdminAddProductScreen(),
+      binding: AdminProductAddBinding(),
     ),
   ];
 }

@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:next_buy/core/widgets/custom_dilog.dart';
 import 'package:next_buy/features/auth/singin/controller/sing_in_controller.dart';
+import 'package:next_buy/routes/app_routes.dart';
 
 import '../../../core/core.dart';
 import '../widgets/profile_header_widget.dart';
@@ -46,6 +47,25 @@ class ProfileScreen extends StatelessWidget {
                     },
                   );
                 },
+              ),
+
+              AppDimensions.space12.h.verticalSpace,
+
+              GestureDetector(
+                onTap: () {
+                  Get.toNamed(AppRoutes.adminAddProductScreen);
+                },
+                child: Container(
+                  height: 55.h,
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(
+                      AppDimensions.radius16.r,
+                    ),
+                    color: AppColors.primary,
+                  ),
+                  child: Center(child: CustomText(text: "Product Add")),
+                ),
               ),
             ],
           ),
